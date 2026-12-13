@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/d0kus/assignment1/library"
+	"github.com/d0kus/assignment1/shapes"
 )
 
 func main() {
@@ -25,7 +26,7 @@ func main() {
 		case "1":
 			lib.Run(scanner)
 		case "2":
-			fmt.Println("Not implemented yet")
+			shapes.Run()
 		case "3":
 			fmt.Println("Not implemented yet")
 		case "4":
