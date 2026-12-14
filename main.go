@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/d0kus/assignment1/company"
 	"github.com/d0kus/assignment1/library"
 	"github.com/d0kus/assignment1/shapes"
 )
@@ -28,7 +29,7 @@ func main() {
 		case "2":
 			shapes.Run()
 		case "3":
-			fmt.Println("Not implemented yet")
+			company.Run()
 		case "4":
 			fmt.Println("Not implemented yet")
 		case "0":
