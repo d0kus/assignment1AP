@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/d0kus/assignment1/bank"
 	"github.com/d0kus/assignment1/company"
 	"github.com/d0kus/assignment1/library"
 	"github.com/d0kus/assignment1/shapes"
@@ -14,6 +15,7 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	lib := library.NewLibrary()
+	acc := bank.NewBankAccount("1a", "Ban")
 
 	for {
 		fmt.Println("=== MENU === ")
@@ -31,7 +33,7 @@ func main() {
 		case "3":
 			company.Run()
 		case "4":
-			fmt.Println("Not implemented yet")
+			acc.Run(scanner)
 		case "0":
 			return
 		default:
