@@ -23,38 +23,38 @@ func NewBankAccount(accNumber string, holderName string) *BankAccount {
 	}
 }
 
-func (c *BankAccount) Deposit(amount float64) error {
-	if amount <= 0 {
-		return fmt.Errorf("error: amount must be greater than zero, your amount is %v", amount)
-	}
-	c.Balance += amount
-	c.Transactions = append(c.Transactions, fmt.Sprintf("([%s]Deposit: %.2f, balance: %.2f)", c.HolderName, amount, c.Balance))
-	fmt.Println("Deposit successful, balance:", c.Balance)
-	return nil
-}
-
-func (c *BankAccount) Withdraw(amount float64) error {
+func (a *BankAccount) Deposit(amount float64) error {
 	if amount <= 0 {
 		return fmt.Errorf("error: amount must be greater than zero, your amount is %.2f", amount)
 	}
-	if amount > c.Balance {
-		return fmt.Errorf("error: not enough balance, balance: %.2f", c.Balance)
-	}
-	c.Balance -= amount
-	c.Transactions = append(c.Transactions, fmt.Sprintf("([%s]Withdraw: %.2f, balance: %.2f)", c.HolderName, amount, c.Balance))
-	fmt.Println("Withdraw successful, balance: ", c.Balance)
+	a.Balance += amount
+	a.Transactions = append(a.Transactions, fmt.Sprintf("([%s]Deposit: %.2f, balance: %.2f)", a.HolderName, amount, a.Balance))
+	fmt.Println("Deposit successful, balance:", a.Balance)
 	return nil
 }
 
-func (c *BankAccount) GetBalance() float64 {
-	return c.Balance
+func (a *BankAccount) Withdraw(amount float64) error {
+	if amount <= 0 {
+		return fmt.Errorf("error: amount must be greater than zero, your amount is %.2f", amount)
+	}
+	if amount > a.Balance {
+		return fmt.Errorf("error: not enough balance, balance: %.2f", a.Balance)
+	}
+	a.Balance -= amount
+	a.Transactions = append(a.Transactions, fmt.Sprintf("([%s]Withdraw: %.2f, balance: %.2f)", a.HolderName, amount, a.Balance))
+	fmt.Println("Withdraw successful, balance:", a.Balance)
+	return nil
 }
 
-func (c *BankAccount) GetTransactions() []string {
-	return c.Transactions
+func (a *BankAccount) GetBalance() float64 {
+	return a.Balance
 }
 
-func (c *BankAccount) Run(scanner *bufio.Scanner) {
+func (a *BankAccount) GetTransactions() []string {
+	return a.Transactions
+}
+
+func (a *BankAccount) Run(scanner *bufio.Scanner) {
 	for {
 		fmt.Println("\n--- Bank ---")
 		fmt.Println("1) Deposit  2) Withdraw  3) Balance  4) Transaction history  0) Back")
@@ -76,7 +76,7 @@ func (c *BankAccount) Run(scanner *bufio.Scanner) {
 				fmt.Println("Error: invalid amount")
 				continue
 			}
-			if err = c.Deposit(amount); err != nil {
+			if err = a.Deposit(amount); err != nil {
 				fmt.Println(err.Error())
 			}
 		case "2":
@@ -90,13 +90,13 @@ func (c *BankAccount) Run(scanner *bufio.Scanner) {
 				fmt.Println("Error: invalid amount")
 				continue
 			}
-			if err = c.Withdraw(amount); err != nil {
+			if err = a.Withdraw(amount); err != nil {
 				fmt.Println(err.Error())
 			}
 		case "3":
-			fmt.Printf("Balance: %.2f\n", c.GetBalance())
+			fmt.Printf("Balance: %.2f\n", a.GetBalance())
 		case "4":
-			txs := c.GetTransactions()
+			txs := a.GetTransactions()
 			if len(txs) == 0 {
 				fmt.Println("No transactions yet")
 			}
