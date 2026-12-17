@@ -114,7 +114,7 @@ Full-time [ID: 2] Doge - Monthly salary: 1020.00
 > 1
 Enter deposit amount
 > 0
-error: amount must be greater than zero, your amount is 0
+error: amount must be greater than zero, your amount is 0.00
 
 --- Bank ---
 1) Deposit  2) Withdraw  3) Balance  4) Transaction history  0) Back
@@ -135,7 +135,7 @@ error: not enough balance, balance: 100.00
 > 2
 Enter withdraw amount
 > 40
-Withdraw successful, balance:  60
+Withdraw successful, balance: 60
 
 --- Bank ---
 1) Deposit  2) Withdraw  3) Balance  4) Transaction history  0) Back

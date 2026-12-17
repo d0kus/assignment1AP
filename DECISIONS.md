@@ -3,7 +3,7 @@
 ## 1. Map in `Library` vs. Slice in `BankAccount`
 
 In `library/library.go`, `Library` stores books in `Books map[string]Book` keyed by `Book.ID`.
-A map fits this job because `AddBook`, `BorrowBook`, and `ReturnBook` all looking for a specific book by ID in O(1) time and
+A map fits this job because `AddBook`, `BorrowBook`, and `ReturnBook` all look for a specific book by ID in O(1) time and
 easily check for duplicates with `_, exists := l.Books[b.ID]`.
 
 In `bank/bank.go`, `BankAccount` stores history in `Transactions []string` because transactions must keep chronological order and allow repeated operations with identical amounts.
@@ -12,12 +12,12 @@ while putting transactions in a map would lose their chronological order and req
 
 ## 2. Method That Requires a Pointer Receiver
 
-In `bank/bank.go`, `Deposit(amount float64) error` (and `Withdraw`) must have a pointer receiver `(c *BankAccount)` because it modifies `c.Balance` and appends to `c.Transactions`.
-With a value receiver `(c BankAccount)`, Go passes a copy of the `BankAccount` struct into `Deposit`,
+In `bank/bank.go`, `Deposit(amount float64) error` (and `Withdraw`) must have a pointer receiver `(a *BankAccount)` because it modifies `a.Balance` and appends to `a.Transactions`.
+With a value receiver `(a BankAccount)`, Go passes a copy of the `BankAccount` struct into `Deposit`,
 so `c.Balance += amount` and `append` only update that temporary copy and lost it when the method returns.
-I checked this by temporarily changing `(c *BankAccount)` to `(c BankAccount)` on `Deposit`, depositing `100`,
+I checked this by temporarily changing `(a *BankAccount)` to `(a BankAccount)` on `Deposit`, depositing `100`,
 and then choosing `3) Balance` and `4) Transaction history` — the balance was `0.00` and the history printed `No transactions yet`.
-Restoring the pointer receiver `(c *BankAccount)` made both `GetBalance()` and `GetTransactions()` reflect the updated account state.
+Restoring the pointer receiver `(a *BankAccount)` made both `GetBalance()` and `GetTransactions()` reflect the updated account state.
 
 ## 3. How `Company.ListEmployees()` Prints Different Employee Types
 
